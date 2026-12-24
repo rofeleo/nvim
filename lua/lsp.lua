@@ -1,0 +1,6 @@
+vim.lsp.enable('pyright')
+vim.lsp.enable('clangd')
+vim.lsp.enable('yamlls')
+vim.lsp.enable('jsonls')
+vim.lsp.enable("texlab")
+vim.lsp.enable("lua-language-server")
