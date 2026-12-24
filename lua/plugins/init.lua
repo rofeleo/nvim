@@ -19,6 +19,11 @@ vim.pack.add({
     { src = "https://github.com/rafamadriz/friendly-snippets" },
     { src = "https://github.com/nvim-telescope/telescope.nvim" },
     { src = "https://github.com/nvim-lua/plenary.nvim" },
+    { src = "https://github.com/nvim-tree/nvim-web-devicons" },
+    { src = "https://github.com/nvim-lualine/lualine.nvim" },
+    { src = "https://github.com/lewis6991/gitsigns.nvim" },
+    { src = "https://github.com/lukas-reineke/indent-blankline.nvim" },
+    { src = "https://github.com/folke/snacks.nvim" },
 })
 
 require("plugins.language")
@@ -29,3 +34,5 @@ require("plugins.mason")
 require("plugins.outline")
 require("plugins.markdown")
 require("plugins.telescope")
+
+require("plugins.ui")

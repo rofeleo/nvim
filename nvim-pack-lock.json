@@ -21,9 +21,21 @@
       "rev": "c106c9472154d6b2c74b74565616b877ae8ed31d",
       "src": "https://github.com/projekt0n/github-nvim-theme"
     },
+    "gitsigns.nvim": {
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
+    },
+    "indent-blankline.nvim": {
+      "rev": "241f445e6b6e71880a5c535d450e36d9e85c9f61",
+      "src": "https://github.com/lukas-reineke/indent-blankline.nvim"
+    },
     "langmapper.nvim": {
       "rev": "a7b3e66d1ed624c7ebda6b652993a37797830298",
       "src": "https://github.com/Wansmer/langmapper.nvim"
+    },
+    "lualine.nvim": {
+      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
+      "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
     "mason.nvim": {
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
@@ -37,6 +49,10 @@
       "rev": "a2f694478be07f89c2d03cc17858a8745a400c4b",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
+    },
+    "nvim-web-devicons": {
+      "rev": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
+      "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "outline.nvim": {
       "rev": "2a132953b944561d45b52e4541ebfff71934a742",
@@ -53,6 +69,10 @@
     "ruscmd.nvim": {
       "rev": "089c6bf77f2d28d1e8d97ce907f1bc7616911918",
       "src": "https://github.com/powerman/ruscmd.nvim"
+    },
+    "snacks.nvim": {
+      "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
+      "src": "https://github.com/folke/snacks.nvim"
     },
     "telescope.nvim": {
       "rev": "40aedd8a68c78a656a10a8d62d80c54af59420fb",
