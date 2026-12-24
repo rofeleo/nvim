@@ -82,6 +82,10 @@
       "rev": "40aedd8a68c78a656a10a8d62d80c54af59420fb",
       "src": "https://github.com/nvim-telescope/telescope.nvim"
     },
+    "tokyonight.nvim": {
+      "rev": "590951094a8f0b422b17c45788500fd719de86aa",
+      "src": "https://github.com/folke/tokyonight.nvim"
+    },
     "vimtex": {
       "rev": "42873e106035627818982e739faf124a660d84d8",
       "src": "https://github.com/lervag/vimtex"

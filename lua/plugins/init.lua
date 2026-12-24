@@ -1,5 +1,4 @@
-local settings = require("theme_settings")
-local theme = assert(settings.themes[settings.active], "Unknown theme: " .. settings.active)
+local theme = require("theme_manager")
 
 local packages = {
     { src = "https://github.com/mason-org/mason.nvim" },
@@ -29,14 +28,11 @@ local packages = {
     { src = "https://github.com/folke/snacks.nvim" },
 }
 
-if theme.src then
-    table.insert(packages, { src = theme.src })
-end
-
+vim.list_extend(packages, theme.packages())
 vim.pack.add(packages)
+theme.setup()
 
 require("plugins.language")
-require("plugins.theme")
 require("plugins.completion")
 require("plugins.treesitter")
 require("plugins.mason")
