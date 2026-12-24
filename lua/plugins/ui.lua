@@ -26,12 +26,38 @@ require("lualine").setup({
     },
 })
 
-require("bufferline").setup({
+local bufferline = require("bufferline")
+local bufferline_config = {
     options = {
         mode = "tabs",
         diagnostics = "nvim_lsp",
+        diagnostics_update_in_insert = false,
         always_show_bufferline = false,
+        themable = false,
     },
+}
+
+bufferline.setup(bufferline_config)
+
+local group = vim.api.nvim_create_augroup("UserBufferlineRefresh", { clear = true })
+vim.api.nvim_create_autocmd("UIEnter", {
+    group = group,
+    once = true,
+    callback = function()
+        -- Recalculate highlights after the UI has attached.
+        vim.schedule(function()
+            bufferline.setup(bufferline_config)
+            vim.cmd("redraw!")
+        end)
+    end,
+})
+vim.api.nvim_create_autocmd("ColorScheme", {
+    group = group,
+    callback = function()
+        vim.schedule(function()
+            vim.cmd("redrawtabline")
+        end)
+    end,
 })
 
 require("ibl").setup({

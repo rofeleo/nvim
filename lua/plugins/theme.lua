@@ -9,10 +9,9 @@ require("github-theme").setup({
 })
 
 local function set_theme()
-    if vim.o.background == "light" then
-        vim.cmd.colorscheme("github_light")
-    else
-        vim.cmd.colorscheme("github_dark_dimmed")
+    local theme = vim.o.background == "light" and "github_light" or "github_dark_dimmed"
+    if vim.g.colors_name ~= theme then
+        vim.cmd.colorscheme(theme)
     end
 end
 set_theme()
