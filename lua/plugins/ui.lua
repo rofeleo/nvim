@@ -26,6 +26,24 @@ require("lualine").setup({
     },
 })
 
+local function is_file_buffer(buf)
+    return vim.api.nvim_buf_is_valid(buf)
+        and vim.bo[buf].buftype == ""
+        and vim.bo[buf].filetype ~= "netrw"
+        and vim.api.nvim_buf_get_name(buf) ~= ""
+end
+
+local tab_group = vim.api.nvim_create_augroup("UserTabFile", { clear = true })
+vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter", "TabEnter" }, {
+    group = tab_group,
+    callback = function()
+        local buf = vim.api.nvim_get_current_buf()
+        if is_file_buffer(buf) then
+            vim.t.user_file_buffer = buf
+        end
+    end,
+})
+
 local bufferline = require("bufferline")
 local bufferline_config = {
     options = {
@@ -34,6 +52,23 @@ local bufferline_config = {
         diagnostics_update_in_insert = false,
         always_show_bufferline = false,
         themable = false,
+        name_formatter = function(tab)
+            if vim.bo[tab.bufnr].filetype ~= "Outline" then
+                return tab.name
+            end
+
+            local ok, last = pcall(vim.api.nvim_tabpage_get_var, tab.tabnr, "user_file_buffer")
+            if ok and vim.tbl_contains(tab.buffers, last) and is_file_buffer(last) then
+                return vim.fs.basename(vim.api.nvim_buf_get_name(last))
+            end
+
+            for _, buf in ipairs(tab.buffers) do
+                if is_file_buffer(buf) then
+                    return vim.fs.basename(vim.api.nvim_buf_get_name(buf))
+                end
+            end
+            return tab.name
+        end,
     },
 }
 
