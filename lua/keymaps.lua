@@ -47,3 +47,6 @@ vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live gr
 vim.keymap.set("n", "[b", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
 vim.keymap.set("n", "]b", "<cmd>bnext<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "Delete buffer" })
+
+vim.keymap.set("n", "<leader>/", "gcc", { remap = true, desc = "Toggle line comment" })
+vim.keymap.set("x", "<leader>/", "gc", { remap = true, desc = "Toggle selection comment" })
