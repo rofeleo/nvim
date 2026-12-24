@@ -1,3 +1,17 @@
+local severity = vim.diagnostic.severity
+
+vim.diagnostic.config({
+    virtual_text = {
+        severity = { min = severity.WARN },
+        spacing = 2,
+        prefix = "●",
+    },
+    signs = {
+        severity = { min = severity.WARN },
+    },
+    update_in_insert = true,
+})
+
 local group = vim.api.nvim_create_augroup("UserLsp", { clear = true })
 
 local function definition_in_tab(buf)
