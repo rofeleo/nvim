@@ -1,24 +1,48 @@
-require("github-theme").setup({
+local settings = require("theme_settings")
+local theme = assert(settings.themes[settings.active], "Unknown theme: " .. settings.active)
+assert(
+    settings.mode == "auto" or settings.mode == "light" or settings.mode == "dark",
+    "Theme mode must be auto, light or dark"
+)
 
-    options = {
-        transparent = false,
-        terminal_colors = true,
-        dim_inactive = false,
-    },
+if theme.setup then
+    theme.setup()
+end
 
-})
+local applying = false
 
-local function set_theme()
-    local theme = vim.o.background == "light" and "github_light" or "github_dark_dimmed"
-    if vim.g.colors_name ~= theme then
-        vim.cmd.colorscheme(theme)
+local function apply_theme()
+    if applying then
+        return
+    end
+
+    applying = true
+    local ok, err = pcall(function()
+        if settings.mode ~= "auto" then
+            vim.o.background = settings.mode
+        end
+        local scheme = vim.o.background == "light" and theme.light or theme.dark
+        if vim.g.colors_name ~= scheme then
+            vim.cmd.colorscheme(scheme)
+        end
+    end)
+    applying = false
+    if not ok then
+        error(err)
     end
 end
-set_theme()
+
+apply_theme()
 
 local group = vim.api.nvim_create_augroup("UserTheme", { clear = true })
-vim.api.nvim_create_autocmd("OptionSet", {
-    group = group,
-    pattern = "background",
-    callback = set_theme,
-})
+if settings.mode == "auto" then
+    vim.api.nvim_create_autocmd("OptionSet", {
+        group = group,
+        pattern = "background",
+        callback = function()
+            if not applying then
+                vim.schedule(apply_theme)
+            end
+        end,
+    })
+end

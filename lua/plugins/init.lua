@@ -1,4 +1,7 @@
-vim.pack.add({
+local settings = require("theme_settings")
+local theme = assert(settings.themes[settings.active], "Unknown theme: " .. settings.active)
+
+local packages = {
     { src = "https://github.com/mason-org/mason.nvim" },
     { src = "https://github.com/neovim/nvim-lspconfig" },
     { src = "https://github.com/hedyhli/outline.nvim" },
@@ -10,7 +13,6 @@ vim.pack.add({
         src = "https://github.com/nvim-treesitter/nvim-treesitter",
         version = "main",
     },
-    { src = "https://github.com/projekt0n/github-nvim-theme" },
     { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
     { src = "https://github.com/powerman/ruscmd.nvim" },
     { src = "https://github.com/Wansmer/langmapper.nvim" },
@@ -25,7 +27,13 @@ vim.pack.add({
     { src = "https://github.com/lewis6991/gitsigns.nvim" },
     { src = "https://github.com/lukas-reineke/indent-blankline.nvim" },
     { src = "https://github.com/folke/snacks.nvim" },
-})
+}
+
+if theme.src then
+    table.insert(packages, { src = theme.src })
+end
+
+vim.pack.add(packages)
 
 require("plugins.language")
 require("plugins.theme")
