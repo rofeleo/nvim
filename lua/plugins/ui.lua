@@ -26,6 +26,14 @@ require("lualine").setup({
     },
 })
 
+require("bufferline").setup({
+    options = {
+        mode = "tabs",
+        diagnostics = "nvim_lsp",
+        always_show_bufferline = false,
+    },
+})
+
 require("ibl").setup({
     indent = { char = "│" },
     scope = { enabled = true, show_start = false, show_end = false },

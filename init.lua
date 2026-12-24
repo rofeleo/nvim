@@ -1,6 +1,7 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+
 require("vimtex_settings")
 require("options")
 require("plugins")
