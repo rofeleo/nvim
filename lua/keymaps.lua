@@ -1,23 +1,22 @@
-vim.keymap.set("n", "<leader>o", "<cmd>Outline<CR>")
-vim.keymap.set("n", "<leader>e", "<Cmd>Explore<CR>")
+vim.keymap.set("n", "<leader>o", "<cmd>Outline<CR>", { desc = "Outline" })
+vim.keymap.set("n", "<leader>e", "<Cmd>Explore<CR>", { desc = "Explore files" })
 
 -- Save
-vim.keymap.set("n", "<leader>w", "<cmd>w<CR>")
+vim.keymap.set("n", "<leader>w", "<cmd>w<CR>", { desc = "Save" })
 
 -- Quit
-vim.keymap.set("n", "<leader>q", "<cmd>q<CR>")
+vim.keymap.set("n", "<leader>q", "<cmd>q<CR>", { desc = "Quit window" })
 
 -- Clear search highlight
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
 -- Better window navigation
-vim.keymap.set("n", "<C-h>", "<C-w>h")
-vim.keymap.set("n", "<C-j>", "<C-w>j")
-vim.keymap.set("n", "<C-k>", "<C-w>k")
-vim.keymap.set("n", "<C-l>", "<C-w>l")
+vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Window left" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Window below" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Window above" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Window right" })
 
-vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float)
-
+vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Diagnostics" })
 
 -- VimTeX
 vim.keymap.set("n", "<leader>tt", "<cmd>VimtexCompile<CR>", {
@@ -44,5 +43,3 @@ local builtin = require('telescope.builtin')
 -- Telescope
 vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
 vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
-
-vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, { desc = "LSP code action" })
