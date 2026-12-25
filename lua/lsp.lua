@@ -63,6 +63,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
-for _, server in ipairs({ "pyright", "clangd", "yamlls", "jsonls", "texlab", "lua_ls" }) do
-    vim.lsp.enable(server)
+for _, server in ipairs(require("lsp_servers")) do
+    vim.lsp.enable(server.name)
 end
