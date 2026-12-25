@@ -1,39 +1,20 @@
 local M = {}
 
--- Set the colorscheme and its repository for each background.
+-- Choose installed colorschemes by name.
 M.config = {
     mode = "auto", -- "auto", "day" or "night"
-    day = {
-        scheme = "tokyonight-day",
-        src = "https://github.com/folke/tokyonight.nvim",
-    },
-    night = {
-        scheme = "tokyonight-night",
-        src = "https://github.com/folke/tokyonight.nvim",
-    },
+    day = "catppuccin-latte",
+    night = "catppuccin-mocha",
 }
-
--- For a built-in colorscheme, omit src.
--- A theme can also provide setup = function() ... end.
-
-function M.packages()
-    local packages, seen = {}, {}
-    for _, theme in ipairs({ M.config.day, M.config.night }) do
-        if theme.src and not seen[theme.src] then
-            seen[theme.src] = true
-            table.insert(packages, { src = theme.src })
-        end
-    end
-    return packages
-end
 
 function M.setup()
     local mode = M.config.mode
     assert(mode == "auto" or mode == "day" or mode == "night", "Invalid theme mode")
-    local applying, configured = false, {}
+    local applying, manual = false, false
+    local managed_scheme
 
     local function apply()
-        if applying then
+        if applying or manual then
             return
         end
         applying = true
@@ -43,14 +24,11 @@ function M.setup()
             if mode ~= "auto" and vim.o.background ~= background then
                 vim.o.background = background
             end
-            local theme = background == "light" and M.config.day or M.config.night
-            if theme.setup and not configured[theme] then
-                theme.setup()
-                configured[theme] = true
+            local scheme = background == "light" and M.config.day or M.config.night
+            if vim.g.colors_name ~= scheme then
+                vim.cmd.colorscheme(scheme)
             end
-            if vim.g.colors_name ~= theme.scheme then
-                vim.cmd.colorscheme(theme.scheme)
-            end
+            managed_scheme = scheme
         end)
         applying = false
         if not ok then
@@ -60,12 +38,26 @@ function M.setup()
 
     apply()
     local group = vim.api.nvim_create_augroup("UserTheme", { clear = true })
+    vim.api.nvim_create_autocmd("ColorScheme", {
+        group = group,
+        callback = function(args)
+            if not applying and args.match ~= managed_scheme then
+                manual = true
+            end
+        end,
+    })
+
+    vim.api.nvim_create_user_command("ThemeReset", function()
+        manual = false
+        apply()
+    end, { desc = "Restore the configured theme" })
+
     if mode == "auto" then
         vim.api.nvim_create_autocmd("OptionSet", {
             group = group,
             pattern = "background",
             callback = function()
-                if not applying then
+                if not applying and not manual then
                     vim.schedule(apply)
                 end
             end,

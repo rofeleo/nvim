@@ -26,9 +26,11 @@ local packages = {
     { src = "https://github.com/lewis6991/gitsigns.nvim" },
     { src = "https://github.com/lukas-reineke/indent-blankline.nvim" },
     { src = "https://github.com/folke/snacks.nvim" },
+    { src = "https://github.com/folke/tokyonight.nvim" },
+    { src = "https://github.com/projekt0n/github-nvim-theme" },
+    { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 }
 
-vim.list_extend(packages, theme.packages())
 vim.pack.add(packages)
 theme.setup()
 
